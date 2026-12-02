@@ -515,20 +515,30 @@
             else
                 selectionText.innerText = count + " élément sélectionné";
         }
+
+        function changeStyle(element, backgroundColor, fontWeight, border){
+            if(backgroundColor !== null){
+                element.style.backgroundColor = backgroundColor;
+            }
+            if(fontWeight !== null){
+                element.style.fontWeight = fontWeight;
+            }
+            if(border !== null){
+                element.style.border = border;
+            }
+        }
         for (let i = 0; i < elements.length; i++) {
             let element = elements[i];
             element.addEventListener("click", function (event) {
                 let target = this;
                 let targetIndex = clickElements.indexOf(target);
                 if (targetIndex === -1) {
-                    target.style.backgroundColor = "lightblue";
-                    target.style.fontWeight = "900";
+                    changeStyle(target, "lightblue", "900", null);
                     clickElements.push(target);
                     refreshSelectionText(clickElements.length);
                 }
                 else {
-                    target.style.backgroundColor = "white";
-                    target.style.fontWeight = "500";
+                    changeStyle(target, "white", "500", null);
                     clickElements.splice(targetIndex, 1);
                     refreshSelectionText(clickElements.length);
                 }
