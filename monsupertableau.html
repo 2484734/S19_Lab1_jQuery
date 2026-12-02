@@ -3,19 +3,8 @@
 
 <head>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <style type="text/css">
-        table {
-            border-collapse: collapse;
-        }
-
-        tr:hover td {
-            background: #ccc;
-        }
-
-        tr {
-            cursor: pointer;
-        }
-    </style>
+    <script type="text/javascript" src="https://cdn.datatables.net/2.3.8/js/dataTables.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
 </head>
 
 <body>
@@ -557,7 +546,8 @@
     
             }
         */
-        function refreshSelectionText(count) {
+
+        /*function refreshSelectionText(count) {
             if (count > 1)
                 $("#selection").text(count + " éléments sélectionnés");
             else
@@ -595,6 +585,28 @@
             changeStyle(this, null, null, "1px solid #888");
         }).on("mouseout", function () {
             changeStyle(this, null, null, "");
+        });*/
+        function refreshSelectionText(count) {
+            if (count > 1)
+                $("#selection").text(count + " éléments sélectionnés");
+            else
+                $("#selection").text(count + " élément sélectionné");
+        }
+
+        let table = $('table').DataTable({
+            "language": {
+                "lengthMenu": "Affichage de _MENU_ enregistrements par page",
+                "zeroRecords": "Rien trouvé… Désolé! ",
+                "info": "Affichage de la page _PAGE_ de _PAGES_",
+                "infoEmpty": "Aucun enregistrement disponible ",
+                "infoFiltered": "(filtré à partir d’un maximum de _MAX_ enregistrement)",
+                "search": "Recherche: "
+            }
+        });
+
+        $('table tbody').on('click', 'tr', function () {
+            $(this).toggleClass('selected');
+            refreshSelectionText(table.rows('.selected').data().length);
         });
 
     </script>
